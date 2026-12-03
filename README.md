@@ -1,0 +1,211 @@
+# Islamic Database
+
+A local, offline-first study base built from the Qur'an and the authentic hadith,
+covering every track that was requested in `history.md`:
+
+1. A Qur'an and hadith retrieval app with a web interface.
+2. A verified Qur'an and hadith dataset, tabulated and searchable.
+3. `bedtime.md`, a children's book sourced verse by verse.
+4. `Tree/`, a vertical chronological tree of creation.
+5. Verse by verse recitation audio, copyright free.
+6. The Qur'an in the ten most spoken languages.
+7. Verse by verse English audio.
+8. Bilingual verse videos.
+
+Nothing here calls a generative model at runtime. Answers are quotations with
+references, the tree quotes its sources, and the videos display the text of the
+verse and its translation.
+
+---
+
+## What is in the directory
+
+```
+Quran_DB.csv                 6,236 ayat: Arabic, four English translations,
+                             juz, hizb, revelation place, topic
+hadith_DB.csv.gz             the searchable hadith corpus (123,595 rows)
+hadith/hadith_DB.csv         the same corpus decompressed, used by the index
+hadith/editions/             one clean numbering per book, Arabic and English,
+                             used wherever an exact citation is shown
+translations/                ten languages, 6,236 ayat each, plus manifest
+audio/Al-Husary_Murattal_128kbps/   6,236 recitation files (SSSAAA.mp3)
+audio/tts_en/saheeh/         6,236 English readings, same naming
+visuals/                     cinematic stills used as video backgrounds
+fonts/                       Amiri, Scheherazade, Noto Naskh, Nastaliq,
+                             Bengali, Devanagari, Chinese, Cormorant, Reem Kufi
+Tree/                        the vertical tree of creation
+web/                         the search interface
+RAG/                         index builder, retriever, answerer, server
+pipeline/                    downloaders, TTS, video renderer, verifiers
+video/                       one MP4 per surah
+bedtime.md                   the children's book
+```
+
+---
+
+## Running it
+
+```bash
+# build the indices (needs scikit-learn and joblib)
+python3 RAG/rag_index.py
+
+# serve the app and the tree
+python3 RAG/server.py --port 8000
+```
+
+Then open:
+
+- `http://127.0.0.1:8000/` for search
+- `http://127.0.0.1:8000/tree` for the tree of creation
+
+The tree also opens directly as a file: `Tree/index.html`.
+
+Everything after the index build works offline, including the audio, which is
+served from the local files with range requests so it can be scrubbed.
+
+---
+
+## The tree
+
+`Tree/build_tree.py` generates `Tree/index.html` from `Tree/tree_data.py`.
+
+- Eight chronological eras, root at the top, descendants branching downward.
+- Pre Adam material sits at the top, and the order of creation is visible as you
+  read down the page.
+- Era bands carry the chronology where the texts give order but not descent.
+- Era names pop up on hover from the left rail, with the era's note.
+- Names stay visible at every zoom level, and the layout collapses eras so the
+  whole shape is not cluttered.
+- Clicking a name zooms out to the whole tree and opens the side panel, keeping
+  the current view for when the panel closes.
+- The side panel shows the actual Arabic and English of every cited verse and the
+  text of every cited hadith, with its book, number and grading.
+- A golden pulse walks the creation order, one entry after another, and fades so
+  that at the end of a cycle the whole sequence is visible at once.
+
+Every Qur'an reference is validated against `Quran_DB.csv` at build time. If one
+ayah is missing, the build fails instead of shipping a dead link. The build
+currently validates 494 verses and 28 hadith citations across 86 entries.
+
+The lineage table `Tree/islamic-figures-lineage-hadith.csv` is generated from the
+same data and records each figure, its ancestor, its era and its references.
+
+---
+
+## The retrieval app
+
+Two TF-IDF indices are built once and loaded on demand:
+
+| index | documents | notes |
+|---|---|---|
+| Qur'an | 6,236 | English translation plus surah, topic and reference |
+| Hadith | 90,615 | reports with English text, grading and narrator |
+
+TF-IDF was chosen over a neural embedding model on purpose: it is deterministic,
+needs no model download, and scripture retrieval depends on exact wording.
+
+Answers at `/api/ask` are extractive. They quote the verses and reports that were
+retrieved and attach each reference. No interpretation is generated, which is the
+failure mode that matters most for this corpus.
+
+Only the well known collections are returned by default. The corpus also contains
+other compilations (Nahj al-Balagha, Al Kafi and others); those are indexed but
+filtered out of results so that a search for "patience" cannot present a
+non canonical source as an authentic hadith.
+
+### API
+
+```
+GET /api/search?q=mercy&type=all&limit=8
+GET /api/ask?q=mercy
+GET /api/verse?s=1&a=1        Arabic, English, ten languages, audio paths
+GET /api/stats
+GET /media/ar/001001.mp3      range requests supported
+```
+
+---
+
+## The book
+
+`bedtime.md` holds 24 readings. Each has the telling, the Qur'an in Arabic and
+English, a hadith where one applies, and something to do before sleep.
+
+`pipeline/verify_bedtime.py` checks all 35 Qur'an citations and all 18 hadith
+citations, and rewrites the Arabic from `Quran_DB.csv` so the text in the book
+cannot drift from the corpus. It currently reports zero missing references.
+
+---
+
+## Audio and video
+
+- Recitation: Al-Husary murattal, verse by verse, from everyayah.com, which
+  publishes the recording freely. Naming is `SSSAAA.mp3`.
+- English: `en-US-AndrewMultilingualNeural` through edge-tts, one file per ayah,
+  generated once and stored locally.
+- Video: `pipeline/render_videos.py` builds one MP4 per surah. Each ayah is a
+  segment: Arabic recitation, pause, English reading, pause. The picture is a
+  local still with the Arabic verse and its translation drawn over it, shaped by
+  HarfBuzz so the Arabic joins correctly. Long verses are paginated instead of
+  being shrunk to illegibility.
+
+Render a single surah to check:
+
+```bash
+python3 pipeline/render_videos.py --surah 1
+```
+
+`pipeline/orchestrate.py` renders each surah as soon as its English audio is
+complete, which lets the audio pass and the video pass overlap.
+
+---
+
+## Pipelines
+
+```bash
+python3 pipeline/download_audio.py            # recitation, resumable
+python3 pipeline/download_translations.py     # ten languages
+python3 pipeline/download_hadith.py           # citation editions
+python3 pipeline/download_fonts.py            # scripts for every language
+python3 pipeline/tts_verses.py                # English per verse, resumable
+python3 pipeline/verify_bedtime.py            # check the book
+python3 pipeline/render_videos.py             # video
+```
+
+All downloaders skip work that already exists, so they can be stopped and
+restarted without losing progress.
+
+---
+
+## Sources and licences
+
+- Qur'an text and translations: Al Quran Cloud, public editions. Saheeh
+  International is used for the primary English column.
+- Hadith corpus: published collections as assembled in `hadith_DB.csv`. Exact
+  citation editions from fawazahmed0/hadith-api.
+- Recitation: everyayah.com, Al-Husary murattal, distributed freely there.
+- Fonts: Google Fonts, SIL Open Font Licence, listed with their uses in
+  `fonts/manifest.json`.
+- Visuals: generated for this project.
+
+No source text has been rewritten. Where a report's grading is disputed, the entry
+says so rather than presenting it as settled.
+
+---
+
+## Verification
+
+Run these to confirm the state of the repository:
+
+```bash
+python3 Tree/build_tree.py           # validates every reference, rebuilds the page
+python3 pipeline/verify_bedtime.py   # validates the book
+python3 -m compileall -q RAG pipeline Tree
+curl -s localhost:8000/api/stats
+```
+
+## Notes
+
+- Audio is large (about 2.6 GB for recitation, and a further 0.8 GB for the
+  English readings), so it is not tracked by git.
+- The video folder is also untracked. Everything needed to rebuild it is in
+  `pipeline/`.

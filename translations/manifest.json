@@ -1,0 +1,86 @@
+{
+  "languages": [
+    {
+      "code": "en",
+      "language": "English",
+      "edition": "en.sahih",
+      "edition_name": "Saheeh International",
+      "ayahs": 6236,
+      "file": "en_en-sahih.csv"
+    },
+    {
+      "code": "zh",
+      "language": "Chinese",
+      "edition": "zh.jian",
+      "edition_name": "Ma Jian",
+      "ayahs": 6236,
+      "file": "zh_zh-jian.csv"
+    },
+    {
+      "code": "hi",
+      "language": "Hindi",
+      "edition": "hi.farooq",
+      "edition_name": "Muhammad Farooq Khan and Muhammad Ahmed",
+      "ayahs": 6236,
+      "file": "hi_hi-farooq.csv"
+    },
+    {
+      "code": "es",
+      "language": "Spanish",
+      "edition": "es.cortes",
+      "edition_name": "Julio Cortes",
+      "ayahs": 6236,
+      "file": "es_es-cortes.csv"
+    },
+    {
+      "code": "ar",
+      "language": "Arabic",
+      "edition": "quran-simple",
+      "edition_name": "Arabic (simple script)",
+      "ayahs": 6236,
+      "file": "ar_quran-simple.csv"
+    },
+    {
+      "code": "fr",
+      "language": "French",
+      "edition": "fr.hamidullah",
+      "edition_name": "Muhammad Hamidullah",
+      "ayahs": 6236,
+      "file": "fr_fr-hamidullah.csv"
+    },
+    {
+      "code": "bn",
+      "language": "Bengali",
+      "edition": "bn.bengali",
+      "edition_name": "Muhiuddin Khan",
+      "ayahs": 6236,
+      "file": "bn_bn-bengali.csv"
+    },
+    {
+      "code": "pt",
+      "language": "Portuguese",
+      "edition": "pt.elhayek",
+      "edition_name": "Samir El-Hayek",
+      "ayahs": 6236,
+      "file": "pt_pt-elhayek.csv"
+    },
+    {
+      "code": "id",
+      "language": "Indonesian",
+      "edition": "id.indonesian",
+      "edition_name": "Indonesian Ministry of Religious Affairs",
+      "ayahs": 6236,
+      "file": "id_id-indonesian.csv"
+    },
+    {
+      "code": "ur",
+      "language": "Urdu",
+      "edition": "ur.jalandhry",
+      "edition_name": "Fateh Muhammad Jalandhry",
+      "ayahs": 6236,
+      "file": "ur_ur-jalandhry.csv"
+    }
+  ],
+  "combined_file": "Quran_translations.csv",
+  "total_ayahs": 6236
+}

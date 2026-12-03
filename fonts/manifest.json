@@ -1,0 +1,68 @@
+[
+  {
+    "file": "Amiri-Regular.ttf",
+    "licence": "OFL",
+    "use": "Arabic serif, Qur'an body text",
+    "source": "https://raw.githubusercontent.com/google/fonts/main/ofl/amiri/Amiri-Regular.ttf"
+  },
+  {
+    "file": "Amiri-Bold.ttf",
+    "licence": "OFL",
+    "use": "Arabic serif, emphasis",
+    "source": "https://raw.githubusercontent.com/google/fonts/main/ofl/amiri/Amiri-Bold.ttf"
+  },
+  {
+    "file": "ScheherazadeNew-Regular.ttf",
+    "licence": "OFL",
+    "use": "Qur'anic Naskh, wide diacritics",
+    "source": "https://raw.githubusercontent.com/google/fonts/main/ofl/scheherazadenew/ScheherazadeNew-Regular.ttf"
+  },
+  {
+    "file": "NotoNaskhArabic-Regular.ttf",
+    "licence": "OFL",
+    "use": "Arabic fallback",
+    "source": "https://raw.githubusercontent.com/google/fonts/main/ofl/notonaskharabic/NotoNaskhArabic%5Bwght%5D.ttf"
+  },
+  {
+    "file": "NotoNastaliqUrdu-Regular.ttf",
+    "licence": "OFL",
+    "use": "Urdu Nastaliq",
+    "source": "https://raw.githubusercontent.com/google/fonts/main/ofl/notonastaliqurdu/NotoNastaliqUrdu%5Bwght%5D.ttf"
+  },
+  {
+    "file": "NotoSansBengali-Regular.ttf",
+    "licence": "OFL",
+    "use": "Bengali",
+    "source": "https://raw.githubusercontent.com/google/fonts/main/ofl/notosansbengali/NotoSansBengali%5Bwdth,wght%5D.ttf"
+  },
+  {
+    "file": "NotoSansDevanagari-Regular.ttf",
+    "licence": "OFL",
+    "use": "Hindi / Devanagari",
+    "source": "https://raw.githubusercontent.com/google/fonts/main/ofl/notosansdevanagari/NotoSansDevanagari%5Bwdth,wght%5D.ttf"
+  },
+  {
+    "file": "NotoSansSC-Regular.ttf",
+    "licence": "OFL",
+    "use": "Chinese (Mandarin)",
+    "source": "https://raw.githubusercontent.com/google/fonts/main/ofl/notosanssc/NotoSansSC%5Bwght%5D.ttf"
+  },
+  {
+    "file": "CormorantGaramond-Regular.ttf",
+    "licence": "OFL",
+    "use": "Cinematic Latin display",
+    "source": "https://raw.githubusercontent.com/google/fonts/main/ofl/cormorantgaramond/CormorantGaramond%5Bwght%5D.ttf"
+  },
+  {
+    "file": "NotoSerif-Regular.ttf",
+    "licence": "OFL",
+    "use": "Latin translation body",
+    "source": "https://raw.githubusercontent.com/google/fonts/main/ofl/notoserif/NotoSerif%5Bwdth,wght%5D.ttf"
+  },
+  {
+    "file": "ReemKufi-Regular.ttf",
+    "licence": "OFL",
+    "use": "Arabic display / titles",
+    "source": "https://raw.githubusercontent.com/google/fonts/main/ofl/reemkufi/ReemKufi%5Bwght%5D.ttf"
+  }
+]
