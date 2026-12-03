@@ -36,8 +36,10 @@ mimetypes.add_type("text/html", ".html")
 
 INDEX = os.path.join(cfg.WEB_DIR, "index.html")
 TREE = os.path.join(cfg.ROOT, "Tree", "index.html")
+FONTS_DIR = os.path.join(cfg.ROOT, "fonts")
 MEDIA_DIRS = {"ar": cfg.AUDIO_AR, "en": cfg.AUDIO_EN}
 SAFE = re.compile(r"^\d{6}\.mp3$")
+SAFE_FONT = re.compile(r"^[A-Za-z0-9_-]+\.ttf$")
 
 
 class Handler(BaseHTTPRequestHandler):
@@ -143,6 +145,13 @@ class Handler(BaseHTTPRequestHandler):
                 if lang not in MEDIA_DIRS or not SAFE.match(name):
                     return self.send_json({"error": "bad media path"}, 400)
                 return self.send_file(os.path.join(MEDIA_DIRS[lang], name))
+
+            if path.startswith("/fonts/"):
+                name = path.rsplit("/", 1)[-1]
+                if not SAFE_FONT.match(name):
+                    return self.send_json({"error": "bad font path"}, 400)
+                return self.send_file(os.path.join(FONTS_DIR, name),
+                                      "font/ttf")
 
             if path == "/favicon.ico":
                 return self.send_json({"error": "no icon"}, 404)

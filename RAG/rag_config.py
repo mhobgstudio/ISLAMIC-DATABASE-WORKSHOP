@@ -20,6 +20,32 @@ HADITH_MAT = os.path.join(DATA_DIR, "hadith.matrix.joblib")
 HADITH_META = os.path.join(DATA_DIR, "hadith_meta.jsonl")
 
 TOP_K = int(os.getenv("RAG_TOP_K", "8"))
+
+# Lexical retrieval struggles when the only content word is a name, as in
+# "who is Allah" or "what is God": every verse mentions Him, so term frequency
+# says nothing. These topic hints say which section of the corpus a question of
+# that shape belongs to. They only reorder candidates, they never add text.
+QUERY_TOPICS = {
+    "allah": ["monotheism"],
+    "god": ["monotheism"],
+    "tawhid": ["monotheism"],
+    "shirk": ["monotheism", "paganism"],
+    "idols": ["paganism"],
+    "angels": ["angels"],
+    "jinn": ["jinn", "unseen"],
+    "paradise": ["paradise", "hereafter"],
+    "hell": ["hell", "hereafter"],
+    "judgement": ["hereafter", "resurrection"],
+    "prophets": ["prophethood", "prophets"],
+    "prayer": ["prayer", "worship"],
+    "fasting": ["fasting", "ramadan"],
+    "charity": ["charity", "zakat"],
+    "marriage": ["marriage", "women"],
+    "inheritance": ["inheritance"],
+    "patience": ["patience", "trials"],
+    "mercy": ["mercy", "forgiveness"],
+    "repentance": ["repentance"],
+}
 MAX_HADITH_ROWS = int(os.getenv("RAG_MAX_HADITH_ROWS", "0"))  # 0 means all
 
 HOST = os.getenv("RAG_HOST", "127.0.0.1")

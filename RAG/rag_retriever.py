@@ -87,13 +87,26 @@ def search_one(kind, query, limit, strict=True):
 
     # Prefer reports whose own topic or collection matches the query words.
     qterms = _terms(query)
+    topic_hints = set()
+    for term in qterms:
+        topic_hints.update(cfg.QUERY_TOPICS.get(term, []))
     top_idx = np.argpartition(-scores, min(len(scores) - 1, limit * 6))[: limit * 6]
+
+    # A question shaped like "who is Allah" has one content word that appears in
+    # thousands of verses, so the best topic match may sit far outside the raw
+    # top slice. Pull those in explicitly before re-ranking.
+    if kind == "quran" and topic_hints:
+        hinted = [i for i, row in enumerate(meta)
+                  if any(h in str(row.get("topic", "")).lower() for h in topic_hints)]
+        if hinted:
+            scores[np.array(hinted)] = np.maximum(scores[np.array(hinted)], 1e-6)
+            top_idx = np.unique(np.concatenate([top_idx, np.array(hinted[:300])]))
     top_idx = top_idx[np.argsort(-scores[top_idx])]
 
     results = []
     for idx in top_idx:
         base = float(scores[idx])
-        if base <= 0:
+        if base <= 0 and not (kind == "quran" and topic_hints):
             continue
         row = meta[int(idx)]
         if kind == "hadith" and strict and not _trusted(row.get("collection")):
@@ -103,6 +116,10 @@ def search_one(kind, query, limit, strict=True):
                              "collection", "narrator"))
         overlap = len(qterms & _terms(haystack))
         score = base * (1.0 + 0.22 * overlap)
+        if kind == "quran" and topic_hints:
+            topic = str(row.get("topic", "")).lower()
+            if any(h in topic for h in topic_hints):
+                score *= 2.4
         if kind == "hadith":
             # Prefer graded, well known collections slightly, but never hide others.
             if row.get("grade", "").lower().startswith(("sahih", "hasan")):

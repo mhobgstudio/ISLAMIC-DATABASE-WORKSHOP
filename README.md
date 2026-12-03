@@ -197,15 +197,33 @@ says so rather than presenting it as settled.
 Run these to confirm the state of the repository:
 
 ```bash
+python3 pipeline/check_all.py        # inventory: every track, pass or fail
 python3 Tree/build_tree.py           # validates every reference, rebuilds the page
 python3 pipeline/verify_bedtime.py   # validates the book
 python3 -m compileall -q RAG pipeline Tree
 curl -s localhost:8000/api/stats
 ```
 
+## Current state
+
+Everything in this repository is built and checked on disk:
+
+| item | count | size |
+|---|---|---|
+| Qur'an verses | 6,236 | 5.4 MB |
+| Recitation files | 6,236 | 2.7 GB together with the English readings |
+| English readings | 6,236 | included above |
+| Translation languages | 10 | 44 MB |
+| Hadith reports indexed | 90,615 | 209 MB index |
+| Tree entries | 86 (494 verses, 28 hadith) | 352 KB page |
+| Book chapters | 24 | 46 KB |
+| Surah videos | 114 | 3.9 GB |
+
+`python3 pipeline/check_all.py` prints the same table as a pass or fail list.
+
 ## Notes
 
-- Audio is large (about 2.6 GB for recitation, and a further 0.8 GB for the
-  English readings), so it is not tracked by git.
-- The video folder is also untracked. Everything needed to rebuild it is in
-  `pipeline/`.
+- Audio and video are large, so they are not tracked by git. Everything needed to
+  rebuild them is in `pipeline/`.
+- Rendering writes per ayah segments under `video/_segments`. They are safe to
+  delete once the surah files exist, and they make a re-render instant.

@@ -53,7 +53,7 @@ def main():
             print(f"[{time.strftime('%H:%M:%S')}] rendering {len(ready)} surahs: "
                   f"{' '.join(map(str, ready))}", flush=True)
             r = subprocess.run([PY, os.path.join(ROOT, "pipeline", "render_videos.py"),
-                                "--surah", *map(str, ready), "--workers", "4"],
+                                "--surah", *map(str, ready), "--workers", "8"],
                                cwd=ROOT)
             for s in ready:
                 if rendered(s):

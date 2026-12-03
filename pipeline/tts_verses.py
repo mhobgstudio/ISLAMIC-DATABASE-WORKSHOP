@@ -34,6 +34,18 @@ FAILED = []
 LOCK = asyncio.Lock()
 
 
+def clean_for_tts(text):
+    """Remove characters the speech service refuses to read.
+
+    The translation uses ornamental brackets for interpolations and em dashes
+    for asides. Both are invisible in speech but can make the service return
+    no audio at all, so they are replaced with plain punctuation.
+    """
+    for bad in ("\u02f9", "\u02fa", "\u2014", "\u2013", "\u2015"):
+        text = text.replace(bad, " " if bad in ("\u02f9", "\u02fa") else ", ")
+    return " ".join(text.split()).strip()
+
+
 def verses(surahs=None):
     rows = []
     with open(QURAN_CSV, newline="", encoding="utf-8-sig") as fh:
@@ -41,7 +53,7 @@ def verses(surahs=None):
             s = int(row["surah_no"])
             if surahs and s not in surahs:
                 continue
-            text = (row.get("text_en_primary") or "").strip()
+            text = clean_for_tts(row.get("text_en_primary") or "")
             if not text:
                 continue
             rows.append((s, int(row["ayah_no_surah"]), text))

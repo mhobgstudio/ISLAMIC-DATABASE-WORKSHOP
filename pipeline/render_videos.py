@@ -39,7 +39,7 @@ OUT = os.path.join(ROOT, "video")
 WORK = os.path.join(OUT, "_segments")
 FONTS = os.path.join(ROOT, "fonts")
 
-W, H, FPS = 1280, 720, 24
+W, H, FPS = 1280, 720, 12
 AR_GAP, EN_GAP = 0.35, 0.65
 CRF = "28"
 
