@@ -4,16 +4,16 @@
 Inputs
     Tree/tree_data.py      the content model (eras + nodes + references)
     Quran_DB.csv           every ayah, used to resolve and validate references
-    hadith/editions/*.json canonical hadith editions for citation text
+    data/hadith/editions/*.json canonical hadith editions for citation text
 
 Outputs
-    Tree/index.html                          the app, fully self contained
+    src/tree/index.html                      the app, fully self contained
     Tree/islamic-figures-lineage-hadith.csv  the lineage table used to enrich it
 
 Every Qur'an reference is checked against the corpus. If a single ayah is
 missing, the build fails rather than shipping a dead citation.
 
-Usage: python3 Tree/build_tree.py
+Usage: python3 src/tree/build_tree.py
 """
 import csv
 import html
@@ -23,9 +23,9 @@ import re
 import sys
 
 HERE = os.path.dirname(os.path.abspath(__file__))
-ROOT = os.path.dirname(HERE)
-QURAN_CSV = os.path.join(ROOT, "Quran_DB.csv")
-HADITH_DIR = os.path.join(ROOT, "hadith", "editions")
+ROOT = os.path.dirname(os.path.dirname(HERE))
+QURAN_CSV = os.path.join(ROOT, "data", "Quran_DB.csv")
+HADITH_DIR = os.path.join(ROOT, "data", "hadith", "editions")
 
 sys.path.insert(0, HERE)
 import tree_data  # noqa: E402

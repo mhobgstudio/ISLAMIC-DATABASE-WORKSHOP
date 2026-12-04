@@ -1,17 +1,19 @@
-# large media, rebuilable from pipeline/
-audio/
-video/
-visuals/*.mp4
-hadith/hadith_DB.csv
-hadith_DB.csv.gz
-translations/editions/
+# large media, rebuildable from src/pipeline/
+assets/audio/
+assets/video/
+assets/movies/
+data/hadith/hadith_DB.csv
+data/hadith/hadith_DB.csv.gz
+data/translations/editions/
+
+# generated search indices
+indexes/rag/
 
 # python
 __pycache__/
 *.pyc
 .venv/
 .venv-media/
-RAG/data/
 
 # logs and scratch
 logs/

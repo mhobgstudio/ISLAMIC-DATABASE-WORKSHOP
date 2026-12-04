@@ -6,7 +6,7 @@ verses before starting the video work, this loop checks every minute which
 surahs now have every verse audio file, renders those, and exits once all 114
 surahs are on disk.
 
-Usage: python3 pipeline/orchestrate.py
+Usage: python3 src/pipeline/orchestrate.py
 """
 import csv
 import os
@@ -14,10 +14,10 @@ import subprocess
 import sys
 import time
 
-ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-QURAN = os.path.join(ROOT, "Quran_DB.csv")
-TTS = os.path.join(ROOT, "audio", "tts_en", "saheeh")
-VIDEO = os.path.join(ROOT, "video")
+ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
+QURAN = os.path.join(ROOT, "data", "Quran_DB.csv")
+TTS = os.path.join(ROOT, "assets", "audio", "tts_en", "saheeh")
+VIDEO = os.path.join(ROOT, "assets", "video")
 PY = os.path.join(ROOT, ".venv-media", "bin", "python")
 
 
@@ -52,7 +52,7 @@ def main():
         if ready:
             print(f"[{time.strftime('%H:%M:%S')}] rendering {len(ready)} surahs: "
                   f"{' '.join(map(str, ready))}", flush=True)
-            r = subprocess.run([PY, os.path.join(ROOT, "pipeline", "render_videos.py"),
+            r = subprocess.run([PY, os.path.join(ROOT, "src", "pipeline", "render_videos.py"),
                                 "--surah", *map(str, ready), "--workers", "8"],
                                cwd=ROOT)
             for s in ready:

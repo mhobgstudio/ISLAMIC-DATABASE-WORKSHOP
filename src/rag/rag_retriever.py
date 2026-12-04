@@ -36,7 +36,7 @@ def load(kind="quran"):
             vec, mat, meta = cfg.HADITH_VEC, cfg.HADITH_MAT, cfg.HADITH_META
         if not (os.path.exists(vec) and os.path.exists(mat) and os.path.exists(meta)):
             raise FileNotFoundError(
-                f"{kind} index missing. Run: python3 RAG/rag_index.py")
+                f"{kind} index missing. Run: python3 src/rag/rag_index.py")
         bundle = {
             "vectorizer": joblib.load(vec),
             "matrix": joblib.load(mat),

@@ -9,15 +9,15 @@ bundled locally and used offline.
 Downloads land in fonts/ next to a manifest.json that records what each file
 is and under which licence it is distributed.
 
-Usage: python3 pipeline/download_fonts.py
+Usage: python3 src/pipeline/download_fonts.py
 """
 import json
 import os
 import sys
 import urllib.request
 
-ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-OUT = os.path.join(ROOT, "fonts")
+ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
+OUT = os.path.join(ROOT, "assets", "fonts")
 GF = "https://raw.githubusercontent.com/google/fonts/main/"
 
 FONTS = [

@@ -1,24 +1,24 @@
 #!/usr/bin/env python3
 """Download the canonical hadith editions used for citations.
 
-The bulk corpus in hadith/hadith_DB.csv is excellent for search but mixes
+The bulk corpus in data/hadith/hadith_DB.csv is excellent for search but mixes
 editions, so numbering repeats and cannot anchor an exact citation. For the
 tree, the video overlays and bedtime.md we need one clean numbering per book.
 
 Source: fawazahmed0/hadith-api, which republishes the six books with a stable
 per-book number, the Arabic text, the English translation and the grading.
 
-Files land in hadith/editions/{ara,eng}-{book}.json.
+Files land in data/hadith/editions/{ara,eng}-{book}.json.
 
-Usage: python3 pipeline/download_hadith.py
+Usage: python3 src/pipeline/download_hadith.py
 """
 import json
 import os
 import sys
 import urllib.request
 
-ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-OUT = os.path.join(ROOT, "hadith", "editions")
+ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
+OUT = os.path.join(ROOT, "data", "hadith", "editions")
 BASE = "https://cdn.jsdelivr.net/gh/fawazahmed0/hadith-api@1/editions/{edition}.json"
 
 BOOKS = ["bukhari", "muslim", "abudawud", "tirmidhi", "nasai", "ibnmajah"]

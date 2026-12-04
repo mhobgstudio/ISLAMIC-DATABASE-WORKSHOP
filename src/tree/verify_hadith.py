@@ -6,14 +6,14 @@ all appear in the English text. The script prints every match with its number,
 so the number written into tree_data.py is the one whose text actually says
 what the entry claims.
 
-Usage: python3 Tree/verify_hadith.py
+Usage: python3 src/tree/verify_hadith.py
 """
 import json
 import os
 
 HERE = os.path.dirname(os.path.abspath(__file__))
-ROOT = os.path.dirname(HERE)
-DIR = os.path.join(ROOT, "hadith", "editions")
+ROOT = os.path.dirname(os.path.dirname(HERE))
+DIR = os.path.join(ROOT, "data", "hadith", "editions")
 
 BOOKS = ["bukhari", "muslim", "abudawud", "tirmidhi", "nasai", "ibnmajah", "muwatta"]
 

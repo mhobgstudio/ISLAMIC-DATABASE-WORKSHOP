@@ -13,9 +13,9 @@ Output
     video/001-Al-Fatihah.mp4
 
 Usage
-    python3 pipeline/render_videos.py                 # every surah
-    python3 pipeline/render_videos.py --surah 1 112
-    python3 pipeline/render_videos.py --surah 1 --workers 2
+    python3 src/pipeline/render_videos.py                 # every surah
+    python3 src/pipeline/render_videos.py --surah 1 112
+    python3 src/pipeline/render_videos.py --surah 1 --workers 2
 """
 import argparse
 import csv
@@ -30,14 +30,14 @@ from concurrent.futures import ProcessPoolExecutor, as_completed
 
 from PIL import Image, ImageDraw, ImageFilter, ImageFont
 
-ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-QURAN_CSV = os.path.join(ROOT, "Quran_DB.csv")
-AUDIO_AR = os.path.join(ROOT, "audio", "Al-Husary_Murattal_128kbps")
-AUDIO_EN = os.path.join(ROOT, "audio", "tts_en", "saheeh")
-VISUALS = os.path.join(ROOT, "visuals")
-OUT = os.path.join(ROOT, "video")
+ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
+QURAN_CSV = os.path.join(ROOT, "data", "Quran_DB.csv")
+AUDIO_AR = os.path.join(ROOT, "assets", "audio", "Al-Husary_Murattal_128kbps")
+AUDIO_EN = os.path.join(ROOT, "assets", "audio", "tts_en", "saheeh")
+VISUALS = os.path.join(ROOT, "assets", "visuals")
+OUT = os.path.join(ROOT, "assets", "video")
 WORK = os.path.join(OUT, "_segments")
-FONTS = os.path.join(ROOT, "fonts")
+FONTS = os.path.join(ROOT, "assets", "fonts")
 
 W, H, FPS = 1280, 720, 12
 AR_GAP, EN_GAP = 0.35, 0.65

@@ -8,7 +8,7 @@ Two jobs:
    replaced with the corpus text, so the book cannot drift from the source.
 2. Every "Book N" hadith citation is checked against the downloaded editions.
 
-Usage: python3 pipeline/verify_bedtime.py [--write]
+Usage: python3 src/pipeline/verify_bedtime.py [--write]
 """
 import csv
 import glob
@@ -17,10 +17,10 @@ import os
 import re
 import sys
 
-ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-DOC = os.path.join(ROOT, "bedtime.md")
-QURAN = os.path.join(ROOT, "Quran_DB.csv")
-EDITIONS = os.path.join(ROOT, "hadith", "editions")
+ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
+DOC = os.path.join(ROOT, "data", "bedtime.md")
+QURAN = os.path.join(ROOT, "data", "Quran_DB.csv")
+EDITIONS = os.path.join(ROOT, "data", "hadith", "editions")
 
 REF = re.compile(r"^>\s*(?:Surah|Sūrah)[^\d]*?(\d+):(\d+)(?:-(\d+))?\s*$", re.M)
 HADITH = re.compile(r"^>\s*(Sahih al-Bukhari|Sahih Muslim|Sunan Abi Dawud|"

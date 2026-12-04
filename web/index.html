@@ -181,7 +181,7 @@ async function loadStats(){
     const q = s.indexed.quran || 0, h = s.indexed.hadith || 0;
     $('#stats').textContent = `${q.toLocaleString()} verses and ${h.toLocaleString()} hadith indexed, offline.`;
   }catch(e){
-    $('#stats').textContent = 'Index not built yet. Run: python3 RAG/rag_index.py';
+    $('#stats').textContent = 'Index not built yet. Run: python3 src/rag/rag_index.py';
   }
 }
 
@@ -263,7 +263,7 @@ async function search(){
     wire($('#results'));
     $('#hint').innerHTML = `<b>${data.results.length}</b> results for <b>${esc(q)}</b>`;
   }catch(e){
-    $('#results').innerHTML = `<div class="empty">The index is not ready. Run <code>python3 RAG/rag_index.py</code> and reload.</div>`;
+    $('#results').innerHTML = `<div class="empty">The index is not ready. Run <code>python3 src/rag/rag_index.py</code> and reload.</div>`;
   }
 }
 

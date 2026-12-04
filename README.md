@@ -5,8 +5,8 @@ covering every track that was requested in `history.md`:
 
 1. A Qur'an and hadith retrieval app with a web interface.
 2. A verified Qur'an and hadith dataset, tabulated and searchable.
-3. `bedtime.md`, a children's book sourced verse by verse.
-4. `Tree/`, a vertical chronological tree of creation.
+3. `data/bedtime.md`, a children's book sourced verse by verse.
+4. `src/tree/`, a vertical chronological tree of creation.
 5. Verse by verse recitation audio, copyright free.
 6. The Qur'an in the ten most spoken languages.
 7. Verse by verse English audio.
@@ -21,24 +21,34 @@ verse and its translation.
 ## What is in the directory
 
 ```
-Quran_DB.csv                 6,236 ayat: Arabic, four English translations,
+data/
+  Quran_DB.csv               6,236 ayat: Arabic, four English translations,
                              juz, hizb, revelation place, topic
-hadith_DB.csv.gz             the searchable hadith corpus (123,595 rows)
-hadith/hadith_DB.csv         the same corpus decompressed, used by the index
-hadith/editions/             one clean numbering per book, Arabic and English,
+  bedtime.md                 the children's book
+  sources.md                 where the corpus came from
+  hadith/hadith_DB.csv       the searchable hadith corpus (123,595 rows),
+                             decompressed, used by the index
+  hadith/hadith_DB.csv.gz    the same corpus, compressed
+  hadith/editions/           one clean numbering per book, Arabic and English,
                              used wherever an exact citation is shown
-translations/                ten languages, 6,236 ayat each, plus manifest
-audio/Al-Husary_Murattal_128kbps/   6,236 recitation files (SSSAAA.mp3)
-audio/tts_en/saheeh/         6,236 English readings, same naming
-visuals/                     cinematic stills used as video backgrounds
-fonts/                       Amiri, Scheherazade, Noto Naskh, Nastaliq,
+  translations/              ten languages, 6,236 ayat each, plus manifest
+assets/
+  audio/Al-Husary_Murattal_128kbps/   6,236 recitation files (SSSAAA.mp3)
+  audio/tts_en/saheeh/       6,236 English readings, same naming
+  visuals/                   cinematic stills used as video backgrounds
+  movies/                    looping background clips used by the shorts
+  fonts/                     Amiri, Scheherazade, Noto Naskh, Nastaliq,
                              Bengali, Devanagari, Chinese, Cormorant, Reem Kufi
-Tree/                        the vertical tree of creation
+  video/                     one MP4 per surah
+indexes/
+  rag/                       TF-IDF matrices and metadata, rebuilt on demand
+  chroma/                    legacy vector store
+src/
+  rag/                       index builder, retriever, answerer, server
+  pipeline/                  downloaders, TTS, video renderer, verifiers
+  tree/                      the vertical tree of creation
 web/                         the search interface
-RAG/                         index builder, retriever, answerer, server
-pipeline/                    downloaders, TTS, video renderer, verifiers
-video/                       one MP4 per surah
-bedtime.md                   the children's book
+archive/                     retired vector stores and scratch data
 ```
 
 ---
@@ -47,10 +57,10 @@ bedtime.md                   the children's book
 
 ```bash
 # build the indices (needs scikit-learn and joblib)
-python3 RAG/rag_index.py
+python3 src/rag/rag_index.py
 
 # serve the app and the tree
-python3 RAG/server.py --port 8000
+python3 src/rag/server.py --port 8000
 ```
 
 Then open:
@@ -58,7 +68,7 @@ Then open:
 - `http://127.0.0.1:8000/` for search
 - `http://127.0.0.1:8000/tree` for the tree of creation
 
-The tree also opens directly as a file: `Tree/index.html`.
+The tree also opens directly as a file: `src/tree/index.html`.
 
 Everything after the index build works offline, including the audio, which is
 served from the local files with range requests so it can be scrubbed.
@@ -67,7 +77,7 @@ served from the local files with range requests so it can be scrubbed.
 
 ## The tree
 
-`Tree/build_tree.py` generates `Tree/index.html` from `Tree/tree_data.py`.
+`src/tree/build_tree.py` generates `src/tree/index.html` from `src/tree/tree_data.py`.
 
 - Eight chronological eras, root at the top, descendants branching downward.
 - Pre Adam material sits at the top, and the order of creation is visible as you
@@ -83,11 +93,11 @@ served from the local files with range requests so it can be scrubbed.
 - A golden pulse walks the creation order, one entry after another, and fades so
   that at the end of a cycle the whole sequence is visible at once.
 
-Every Qur'an reference is validated against `Quran_DB.csv` at build time. If one
+Every Qur'an reference is validated against `data/Quran_DB.csv` at build time. If one
 ayah is missing, the build fails instead of shipping a dead link. The build
 currently validates 494 verses and 28 hadith citations across 86 entries.
 
-The lineage table `Tree/islamic-figures-lineage-hadith.csv` is generated from the
+The lineage table `src/tree/islamic-figures-lineage-hadith.csv` is generated from the
 same data and records each figure, its ancestor, its era and its references.
 
 ---
@@ -127,11 +137,11 @@ GET /media/ar/001001.mp3      range requests supported
 
 ## The book
 
-`bedtime.md` holds 24 readings. Each has the telling, the Qur'an in Arabic and
+`data/bedtime.md` holds 24 readings. Each has the telling, the Qur'an in Arabic and
 English, a hadith where one applies, and something to do before sleep.
 
-`pipeline/verify_bedtime.py` checks all 35 Qur'an citations and all 18 hadith
-citations, and rewrites the Arabic from `Quran_DB.csv` so the text in the book
+`src/pipeline/verify_bedtime.py` checks all 35 Qur'an citations and all 18 hadith
+citations, and rewrites the Arabic from `data/Quran_DB.csv` so the text in the book
 cannot drift from the corpus. It currently reports zero missing references.
 
 ---
@@ -142,7 +152,7 @@ cannot drift from the corpus. It currently reports zero missing references.
   publishes the recording freely. Naming is `SSSAAA.mp3`.
 - English: `en-US-AndrewMultilingualNeural` through edge-tts, one file per ayah,
   generated once and stored locally.
-- Video: `pipeline/render_videos.py` builds one MP4 per surah. Each ayah is a
+- Video: `src/pipeline/render_videos.py` builds one MP4 per surah. Each ayah is a
   segment: Arabic recitation, pause, English reading, pause. The picture is a
   local still with the Arabic verse and its translation drawn over it, shaped by
   HarfBuzz so the Arabic joins correctly. Long verses are paginated instead of
@@ -151,10 +161,10 @@ cannot drift from the corpus. It currently reports zero missing references.
 Render a single surah to check:
 
 ```bash
-python3 pipeline/render_videos.py --surah 1
+python3 src/pipeline/render_videos.py --surah 1
 ```
 
-`pipeline/orchestrate.py` renders each surah as soon as its English audio is
+`src/pipeline/orchestrate.py` renders each surah as soon as its English audio is
 complete, which lets the audio pass and the video pass overlap.
 
 ---
@@ -162,13 +172,13 @@ complete, which lets the audio pass and the video pass overlap.
 ## Pipelines
 
 ```bash
-python3 pipeline/download_audio.py            # recitation, resumable
-python3 pipeline/download_translations.py     # ten languages
-python3 pipeline/download_hadith.py           # citation editions
-python3 pipeline/download_fonts.py            # scripts for every language
-python3 pipeline/tts_verses.py                # English per verse, resumable
-python3 pipeline/verify_bedtime.py            # check the book
-python3 pipeline/render_videos.py             # video
+python3 src/pipeline/download_audio.py            # recitation, resumable
+python3 src/pipeline/download_translations.py     # ten languages
+python3 src/pipeline/download_hadith.py           # citation editions
+python3 src/pipeline/download_fonts.py            # scripts for every language
+python3 src/pipeline/tts_verses.py                # English per verse, resumable
+python3 src/pipeline/verify_bedtime.py            # check the book
+python3 src/pipeline/render_videos.py             # video
 ```
 
 All downloaders skip work that already exists, so they can be stopped and
@@ -184,7 +194,7 @@ restarted without losing progress.
   citation editions from fawazahmed0/hadith-api.
 - Recitation: everyayah.com, Al-Husary murattal, distributed freely there.
 - Fonts: Google Fonts, SIL Open Font Licence, listed with their uses in
-  `fonts/manifest.json`.
+  `assets/fonts/manifest.json`.
 - Visuals: generated for this project.
 
 No source text has been rewritten. Where a report's grading is disputed, the entry
@@ -197,10 +207,10 @@ says so rather than presenting it as settled.
 Run these to confirm the state of the repository:
 
 ```bash
-python3 pipeline/check_all.py        # inventory: every track, pass or fail
-python3 Tree/build_tree.py           # validates every reference, rebuilds the page
-python3 pipeline/verify_bedtime.py   # validates the book
-python3 -m compileall -q RAG pipeline Tree
+python3 src/pipeline/check_all.py        # inventory: every track, pass or fail
+python3 src/tree/build_tree.py           # validates every reference, rebuilds the page
+python3 src/pipeline/verify_bedtime.py   # validates the book
+python3 -m compileall -q src/rag src/pipeline src/tree
 curl -s localhost:8000/api/stats
 ```
 
@@ -219,11 +229,11 @@ Everything in this repository is built and checked on disk:
 | Book chapters | 24 | 46 KB |
 | Surah videos | 114 | 3.9 GB |
 
-`python3 pipeline/check_all.py` prints the same table as a pass or fail list.
+`python3 src/pipeline/check_all.py` prints the same table as a pass or fail list.
 
 ## Notes
 
 - Audio and video are large, so they are not tracked by git. Everything needed to
-  rebuild them is in `pipeline/`.
-- Rendering writes per ayah segments under `video/_segments`. They are safe to
+  rebuild them is in `src/pipeline/`.
+- Rendering writes per ayah segments under `assets/video/_segments`. They are safe to
   delete once the surah files exist, and they make a re-render instant.

@@ -16,7 +16,7 @@ Routes
     /media/ar/<file>.mp3    Arabic recitation, range requests supported
     /media/en/<file>.mp3    English recitation
 
-Usage: python3 RAG/server.py [--port 8000] [--host 0.0.0.0]
+Usage: python3 src/rag/server.py [--port 8000] [--host 0.0.0.0]
 """
 import argparse
 import json
@@ -35,8 +35,8 @@ mimetypes.add_type("audio/mpeg", ".mp3")
 mimetypes.add_type("text/html", ".html")
 
 INDEX = os.path.join(cfg.WEB_DIR, "index.html")
-TREE = os.path.join(cfg.ROOT, "Tree", "index.html")
-FONTS_DIR = os.path.join(cfg.ROOT, "fonts")
+TREE = os.path.join(cfg.ROOT, "src", "tree", "index.html")
+FONTS_DIR = os.path.join(cfg.ROOT, "assets", "fonts")
 MEDIA_DIRS = {"ar": cfg.AUDIO_AR, "en": cfg.AUDIO_EN}
 SAFE = re.compile(r"^\d{6}\.mp3$")
 SAFE_FONT = re.compile(r"^[A-Za-z0-9_-]+\.ttf$")
@@ -159,7 +159,7 @@ class Handler(BaseHTTPRequestHandler):
             return self.send_json({"error": "unknown route", "path": path}, 404)
 
         except FileNotFoundError as exc:
-            self.send_json({"error": str(exc), "hint": "run: python3 RAG/rag_index.py"}, 503)
+            self.send_json({"error": str(exc), "hint": "run: python3 src/rag/rag_index.py"}, 503)
         except Exception as exc:  # noqa: BLE001 - report rather than kill the server
             self.send_json({"error": f"{type(exc).__name__}: {exc}"}, 500)
 
@@ -173,7 +173,7 @@ def main():
     missing = [k for k, ok in rag_retriever.ready().items() if not ok]
     if missing:
         print(f"warning: index missing for {', '.join(missing)}. "
-              "Run python3 RAG/rag_index.py first.", file=sys.stderr)
+              "Run python3 src/rag/rag_index.py first.", file=sys.stderr)
 
     httpd = ThreadingHTTPServer((args.host, args.port), Handler)
     print(f"Qur'an and hadith study app on http://{args.host}:{args.port}")

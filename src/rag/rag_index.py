@@ -12,9 +12,9 @@ exact wording matters more than paraphrase. The retriever also adds a small
 topic boost so that a query about patience favours verses tagged with that
 topic rather than only verses that happen to contain the word.
 
-Outputs land in RAG/data/ as joblib matrices plus jsonl metadata.
+Outputs land in indexes/rag/ as joblib matrices plus jsonl metadata.
 
-Usage: python3 RAG/rag_index.py [--skip-hadith]
+Usage: python3 src/rag/rag_index.py [--skip-hadith]
 """
 import argparse
 import csv

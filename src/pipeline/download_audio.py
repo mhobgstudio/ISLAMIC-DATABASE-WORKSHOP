@@ -13,9 +13,9 @@ The downloader is resumable: existing non-empty files are skipped, so it can
 be stopped and restarted at any time.
 
 Usage:
-    python3 pipeline/download_audio.py                 # full Qur'an
-    python3 pipeline/download_audio.py --surah 1 2 3   # selected surahs
-    python3 pipeline/download_audio.py --workers 16
+    python3 src/pipeline/download_audio.py                 # full Qur'an
+    python3 src/pipeline/download_audio.py --surah 1 2 3   # selected surahs
+    python3 src/pipeline/download_audio.py --workers 16
 """
 import argparse
 import csv
@@ -27,9 +27,9 @@ import urllib.error
 import urllib.request
 
 BASE = "https://everyayah.com/data/Husary_128kbps/{file}.mp3"
-ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-QURAN_CSV = os.path.join(ROOT, "Quran_DB.csv")
-OUT = os.path.join(ROOT, "audio", "Al-Husary_Murattal_128kbps")
+ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
+QURAN_CSV = os.path.join(ROOT, "data", "Quran_DB.csv")
+OUT = os.path.join(ROOT, "assets", "audio", "Al-Husary_Murattal_128kbps")
 
 UA = "islamic-database-audio/1.0 (+local study archive)"
 lock = threading.Lock()

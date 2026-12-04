@@ -2,15 +2,15 @@
 import os
 
 BASE_DIR = os.path.dirname(os.path.abspath(__file__))
-ROOT = os.path.dirname(BASE_DIR)
-DATA_DIR = os.path.join(BASE_DIR, "data")
+ROOT = os.path.dirname(os.path.dirname(BASE_DIR))
+DATA_DIR = os.path.join(ROOT, "indexes", "rag")
 WEB_DIR = os.path.join(ROOT, "web")
 
-QURAN_CSV = os.path.join(ROOT, "Quran_DB.csv")
-HADITH_CSV = os.path.join(ROOT, "hadith", "hadith_DB.csv")
-TRANSLATIONS_DIR = os.path.join(ROOT, "translations")
-AUDIO_AR = os.path.join(ROOT, "audio", "Al-Husary_Murattal_128kbps")
-AUDIO_EN = os.path.join(ROOT, "audio", "tts_en", "saheeh")
+QURAN_CSV = os.path.join(ROOT, "data", "Quran_DB.csv")
+HADITH_CSV = os.path.join(ROOT, "data", "hadith", "hadith_DB.csv")
+TRANSLATIONS_DIR = os.path.join(ROOT, "data", "translations")
+AUDIO_AR = os.path.join(ROOT, "assets", "audio", "Al-Husary_Murattal_128kbps")
+AUDIO_EN = os.path.join(ROOT, "assets", "audio", "tts_en", "saheeh")
 
 QURAN_VEC = os.path.join(DATA_DIR, "quran.tfidf.joblib")
 QURAN_MAT = os.path.join(DATA_DIR, "quran.matrix.joblib")

@@ -11,9 +11,9 @@ exists and is non-trivial in size is skipped on the next run. Generation needs
 the network once; playback afterwards is fully offline.
 
 Usage:
-    python3 pipeline/tts_verses.py                  # whole Qur'an
-    python3 pipeline/tts_verses.py --surah 1 114    # selected surahs
-    python3 pipeline/tts_verses.py --concurrency 6
+    python3 src/pipeline/tts_verses.py                  # whole Qur'an
+    python3 src/pipeline/tts_verses.py --surah 1 114    # selected surahs
+    python3 src/pipeline/tts_verses.py --concurrency 6
 """
 import argparse
 import asyncio
@@ -24,9 +24,9 @@ import sys
 
 import edge_tts
 
-ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-QURAN_CSV = os.path.join(ROOT, "Quran_DB.csv")
-OUT = os.path.join(ROOT, "audio", "tts_en", "saheeh")
+ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
+QURAN_CSV = os.path.join(ROOT, "data", "Quran_DB.csv")
+OUT = os.path.join(ROOT, "assets", "audio", "tts_en", "saheeh")
 VOICE = "en-US-AndrewMultilingualNeural"
 
 DONE = 0

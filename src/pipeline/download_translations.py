@@ -6,14 +6,14 @@ English, Mandarin Chinese, Hindi, Spanish, Arabic, French, Bengali,
 Portuguese, Indonesian, Urdu.
 
 Each language is fetched whole from the Al Quran Cloud API (one request per
-edition), cached in translations/editions/<identifier>.json, then written out
+edition), cached in data/translations/editions/<identifier>.json, then written out
 three ways:
 
-  translations/<lang>_<identifier>.csv   one row per ayah
-  translations/Quran_translations.csv    all languages joined per ayah
-  translations/manifest.json             what was downloaded, edition names
+  data/translations/<lang>_<identifier>.csv   one row per ayah
+  data/translations/Quran_translations.csv    all languages joined per ayah
+  data/translations/manifest.json             what was downloaded, edition names
 
-Usage: python3 pipeline/download_translations.py
+Usage: python3 src/pipeline/download_translations.py
 """
 import csv
 import json
@@ -22,8 +22,8 @@ import sys
 import urllib.request
 
 API = "https://api.alquran.cloud/v1/quran/{edition}"
-ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-OUT = os.path.join(ROOT, "translations")
+ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
+OUT = os.path.join(ROOT, "data", "translations")
 CACHE = os.path.join(OUT, "editions")
 
 # language code -> (column name, edition identifier, human readable edition)

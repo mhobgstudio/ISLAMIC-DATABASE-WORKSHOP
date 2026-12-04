@@ -3,7 +3,7 @@
 Generates index.html - "Shajarat al-Khalq": a cinematic radial map of creation
 as described in the Qur'an and authentic hadith.
 
-Every Qur'an reference is validated against ../../Quran_DB.csv at build time.
+Every Qur'an reference is validated against data/Quran_DB.csv at build time.
 If any ayah is missing, the build fails loudly instead of shipping a bad link.
 
 Usage:  python3 build_tree.py
@@ -16,8 +16,8 @@ import re
 import sys
 
 HERE = os.path.dirname(os.path.abspath(__file__))
-ROOT = os.path.dirname(HERE)
-QURAN_CSV = os.path.join(ROOT, "Quran_DB.csv")
+ROOT = os.path.dirname(os.path.dirname(HERE))
+QURAN_CSV = os.path.join(ROOT, "data", "Quran_DB.csv")
 
 
 SHORT = {
@@ -507,7 +507,7 @@ HADITH_LOCAL = {
 
 def load_hadith():
     out = {}
-    base = os.path.join(ROOT, 'hadith')
+    base = os.path.join(ROOT, 'data', 'hadith')
     for book, fname in HADITH_FILES.items():
         path = os.path.join(base, fname)
         if not os.path.exists(path):
