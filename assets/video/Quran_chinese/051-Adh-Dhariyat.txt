@@ -1,0 +1,4 @@
+Recitation by Sheikh Nadir Al-Qallawi (Arabic audio slices, Internet Archive Al-Quran_Hafs_tilawat_Nadir_al-Qallawi).
+Chinese audio: edge-tts zh-CN-YunjianNeural reading Ma Jian (data/translations/zh_zh-jian.csv).
+Opens with Isti'adhah card: Arabic + Ma Jian Chinese (Arabic head audio on surah 1, Chinese TTS appended).
+Verse timing: 2 of 59 boundaries confirmed by detected pause (max deviation 0.1% of surah).

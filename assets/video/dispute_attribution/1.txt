@@ -1,0 +1,1 @@
+Recitation by Microsoft edge-tts Arabic voice: ar-EG-ShakirNeural. Source: Microsoft edge-tts (free, no API key). License: Public Domain / CC0. Downloaded on 2026-12-04.

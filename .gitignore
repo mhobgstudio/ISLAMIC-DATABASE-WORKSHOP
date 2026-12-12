@@ -1,7 +1,12 @@
 # large media, rebuildable from src/pipeline/
 assets/audio/
-assets/video/
 assets/movies/
+
+# Back up all generated video assets (Quran_* languages, future languages, full renders).
+# Local deletions must NOT be committed as deletions of these backups (use skip-worktree or a backup branch).
+assets/video/_segments/
+assets/video/**/_segments/
+assets/video/**/_work/
 data/hadith/hadith_DB.csv
 data/hadith/hadith_DB.csv.gz
 data/translations/editions/
